@@ -1,0 +1,48 @@
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:1.110.0-dev.2
+    container_name: litellm-proxy
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./litellm_license.py:/app/.venv/lib/python3.13/site-packages/litellm/proxy/auth/litellm_license.py
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    networks:
+      - llm-infra-workshop
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}"
+      STORE_MODEL_IN_DB: "True"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16
+    container_name: litellm-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    networks:
+      - llm-infra-workshop    
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d ${POSTGRES_DB} -U ${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  llm-infra-workshop:
+    external: true
+    driver: bridge
+
+
+volumes:
+  postgres_data:

@@ -1,0 +1,22 @@
+services:
+  gpustack-server:
+    image: gpustack/gpustack:latest
+    container_name: gpustack-server
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - gpustack-server-data:/var/lib/gpustack
+      - YOUR-MODELS-PATH:/data/hub
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - llm-infra-workshop
+
+
+networks:
+  llm-infra-workshop:
+    external: true
+    driver: bridge
+
+volumes:
+  gpustack-server-data:

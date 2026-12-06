@@ -1,0 +1,15 @@
+common:
+  security:
+    authorizationEnabled: true
+    adminAuthEnabled: true
+
+minio:
+  address: silo # Container name or service name on the shared network
+  port: 9000                     # S3 API port of your existing container
+  accessKeyID: p4MC4OSuAC0cnOuuCsQ1
+  secretAccessKey: g7iWUBPSreHGlKmSfEAaDnjUFp9diuFnfhww2zAB
+  useSSL: false                  # Set to true if using TLS/HTTPS internally
+  bucketName: "milvus"    # Must exist or be auto-creatable by your S3 credentials
+  useIAM: false
+  cloudProvider: "aws"           # Works for standard S3-compatible APIs (MinIO, Ceph, Garage, etc.)
+

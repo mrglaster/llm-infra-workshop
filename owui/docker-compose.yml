@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: openwebui-postgres
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - .env
+    networks:
+      - llm-infra-workshop
+
+  redis:
+    image: redis:alpine
+    container_name: openwebui-redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    env_file:
+      - .env
+    networks:
+      - llm-infra-workshop
+
+  open-terminal:
+    image: ghcr.io/open-webui/open-terminal:latest
+    container_name: open-terminal
+    restart: unless-stopped
+    volumes:
+      - open_terminal_data:/home/user
+    env_file:
+      - .env
+    networks:
+      - llm-infra-workshop
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    volumes:
+      - open_webui_data:/app/backend/data
+    depends_on:
+      - postgres
+      - redis
+      - open-terminal
+    networks:
+      - llm-infra-workshop
+    env_file:
+      - .env
+
+volumes:
+  postgres_data:
+  redis_data:
+  open_webui_data:
+  open_terminal_data:
+
+networks:
+  llm-infra-workshop:
+    external: true

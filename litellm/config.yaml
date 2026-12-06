@@ -1,0 +1,18 @@
+model_list:
+  - model_name: Qwen0.6B
+    litellm_params:
+      model: openai/Qwen0.6B
+      api_base: os.environ/GPUSTACK_API_BASE
+      api_key: os.environ/GPUSTACK_API_KEY
+
+  - model_name: nomic-embed-text-v1.5.Q2_K
+    litellm_params:
+      model: openai/nomic-embed-text-v1.5.Q2_K
+      api_base: os.environ/GPUSTACK_API_BASE
+      api_key: os.environ/GPUSTACK_API_KEY
+    model_info:
+      mode: embedding
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  salt_key: os.environ/LITELLM_SALT_KEY

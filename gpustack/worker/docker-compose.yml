@@ -1,0 +1,22 @@
+services:
+  gpustack-worker:
+    image: gpustack/gpustack:latest
+    container_name: gpustack-worker
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+    volumes:
+      - gpustack-worker-data:/var/lib/gpustack
+      - /var/run/docker.sock:/var/run/docker.sock
+      - YOUR-MODELS-PATH:/data/hub
+    environment:
+      - GPUSTACK_RUNTIME_DEPLOY_MIRRORED_NAME=gpustack-worker
+    command: >
+      --server-url http://host.docker.internal:80
+      --token ${GPUSTACK_TOKEN}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+
+volumes:
+  gpustack-worker-data:
