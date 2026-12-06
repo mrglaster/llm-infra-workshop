@@ -35,7 +35,7 @@ ghcr.io/open-webui/open-webui:main
 ghcr.io/open-webui/open-terminal:main
 ```
 
-2. Скачать модели по [ссылке](URL) и распаковать архив в папку `gpustack`. Внутри каталога `models` находится подкаталог `gpustack` — путь к нему нужно указать в файлах `docker-compose.yml` для сервера и воркера вместо текущего `YOUR_MODELS_PATH`.
+2. Скачать модели по [ссылке](https://drive.google.com/file/d/15BTsaF6DgdZsem46MPmzCb6VkhxRR9Zt/view?usp=sharing) и распаковать архив в папку `gpustack`. Внутри каталога `models` находится подкаталог `gpustack` — путь к нему нужно указать в файлах `docker-compose.yml` для сервера и воркера вместо текущего `YOUR_MODELS_PATH`.
 
 3. Настоятельно рекомендуется заранее подготовить API-ключ от какой-нибудь внешней LLM. Бесплатный ключ можно получить в [Z.ai](https://z.ai/manage-apikey/apikey-list). По [URL](https://api.z.ai/api/paas/v4) доступны модели `glm-4.5-flash` и `glm-4.7-flash`.
 
